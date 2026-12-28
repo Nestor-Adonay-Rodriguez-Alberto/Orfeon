@@ -1039,8 +1039,11 @@
   {
     "id": "ven-oh-prodigo",
     "titulo": "Ven oh pr\u00F3digo",
-    "paginas": 0,
-    "bytes": 0
+    "tema": "Llamamiento",
+    "archivo": "ven-oh-prodigo.pdf",
+    "paginas": 1,
+    "bytes": 320780,
+    "sha256": "f9f63d987a5f7332c096c95b18d8144c869d6a5ab41e506e1ee430679c2cd226"
   },
   {
     "id": "vengo-a-ti",
@@ -1065,5 +1068,113 @@
     "titulo": "Yo te seguir\u00E9",
     "paginas": 0,
     "bytes": 0
+  },
+  {
+    "id": "aleluya-de-haendel",
+    "titulo": "Aleluya de Haendel",
+    "tema": "Alabanza",
+    "archivo": "aleluya-de-haendel.pdf",
+    "paginas": 8,
+    "bytes": 124772,
+    "sha256": "fc1846a11be0dbce1f47951e144503e172d201e95b254c769828a3ceb27b31cf"
+  },
+  {
+    "id": "angel-de-dios",
+    "titulo": "\u00C1ngel de Dios",
+    "tema": "Elecci\u00F3n",
+    "archivo": "angel-de-dios.pdf",
+    "paginas": 2,
+    "bytes": 26853,
+    "sha256": "4a0faf5d782bf1baf1cd2ceae6406f274168389b596b99435fb9dd38d34d62df"
+  },
+  {
+    "id": "apocalipsis-10",
+    "titulo": "Apocalipsis 10",
+    "tema": "Elecci\u00F3n",
+    "archivo": "apocalipsis-10.pdf",
+    "paginas": 14,
+    "bytes": 103929,
+    "sha256": "73372369975ef04bb65bf8760d77118b3ba42a0da23729c39e4aea395eefaf39"
+  },
+  {
+    "id": "apocalipsis-14-6",
+    "titulo": "Apocalipsis 14:6",
+    "tema": "Elecci\u00F3n",
+    "archivo": "apocalipsis-14-6.pdf",
+    "paginas": 8,
+    "bytes": 133396,
+    "sha256": "d9c5528930a74645fccc2b5df393db2c0e9dbabba75d10cfeb1acf58413cef9b"
+  },
+  {
+    "id": "centenario-de-la-restauracion",
+    "titulo": "Centenario de la Restauraci\u00F3n",
+    "tema": "Centenario",
+    "archivo": "centenario-de-la-restauracion.pdf",
+    "paginas": 3,
+    "bytes": 298742,
+    "sha256": "974bd6105e6a7e3feb441fc87e27546147c965b7cff21add231506d74584a9a2"
+  },
+  {
+    "id": "cien-anos-han-pasado",
+    "titulo": "Cien a\u00F1os han pasado",
+    "tema": "Centenario",
+    "archivo": "cien-anos-han-pasado.pdf",
+    "paginas": 3,
+    "bytes": 282405,
+    "sha256": "06a22c46d9ea4e854f6d0223635e379b1e62858e7a629d6b2a2cf2d49ee14c3c"
+  },
+  {
+    "id": "la-restauracion",
+    "titulo": "La Restauraci\u00F3n",
+    "tema": "Restauraci\u00F3n",
+    "archivo": "la-restauracion.pdf",
+    "paginas": 11,
+    "bytes": 906647,
+    "sha256": "3eed07f15a938afffdadcb75f841326d528b4d992aee81395653e98b8e542c97"
+  },
+  {
+    "id": "la-revelacion",
+    "titulo": "La Revelaci\u00F3n",
+    "tema": "Elecci\u00F3n",
+    "archivo": "la-revelacion.pdf",
+    "paginas": 11,
+    "bytes": 153338,
+    "sha256": "5ea9d0b9aede0a5ffee29bffe306a2576f15c7a98e4caa9a33a87a15d4f8aafd"
+  },
+  {
+    "id": "la-gran-aguila",
+    "titulo": "La gran \u00E1guila",
+    "tema": "Restauraci\u00F3n",
+    "archivo": "la-gran-aguila.pdf",
+    "paginas": 4,
+    "bytes": 110246,
+    "sha256": "7063a33ec796d80e2a1826c56ebdc3b74faf260303e9453851da131db47c44db"
+  },
+  {
+    "id": "mi-siervo-amado",
+    "titulo": "Mi siervo amado",
+    "tema": "Elecci\u00F3n",
+    "archivo": "mi-siervo-amado.pdf",
+    "paginas": 3,
+    "bytes": 42631,
+    "sha256": "cf3bccd149a509fa30244964e1358ee3ba472d9a7009fc6171d4354fb00bd3fb"
+  },
+  {
+    "id": "salmo-150",
+    "titulo": "Salmo 150",
+    "tema": "Alabanza",
+    "archivo": "salmo-150.pdf",
+    "paginas": 5,
+    "bytes": 103767,
+    "sha256": "d4fb10eac2ee568875d8d12cce375ffb76a494cd682e37046ba580e5a2dae1d8"
+  },
+  {
+    "id": "siempre-te-amare",
+    "titulo": "Siempre te amar\u00E9",
+    "tema": "Consagraci\u00F3n",
+    "archivo": "siempre-te-amare.pdf",
+    "paginas": 2,
+    "bytes": 54811,
+    "sha256": "fa6d8048f59de21fd12d5ce81ed512eee50981e3c2c2837f3c5ce1e6820b5e7a"
   }
 ]
