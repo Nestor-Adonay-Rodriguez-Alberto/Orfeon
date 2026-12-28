@@ -112,8 +112,12 @@
   {
     "id": "busca-a-dios",
     "titulo": "Busca a Dios",
-    "paginas": 0,
-    "bytes": 0
+    "otroTitulo": "Nuestra vida acabar\u00E1",
+    "tema": "Llamamiento",
+    "archivo": "busca-a-dios.pdf",
+    "paginas": 2,
+    "bytes": 39151,
+    "sha256": "600c8eec0e75f9dda5c602f1d06d0234b6d1e2f39a91dffd2f8e0a3f539d8bcd"
   },
   {
     "id": "cantemos-con-alegria",
@@ -416,11 +420,11 @@
   {
     "id": "eran-cien-ovejas",
     "titulo": "Eran cien ovejas",
-    "tema": "Bautismo",
+    "tema": "Llamamiento",
     "archivo": "eran-cien-ovejas.pdf",
     "paginas": 2,
-    "bytes": 160671,
-    "sha256": "745c8d7fc105fb03b42a333c0f0840bd6f15381359570c2b38b0a1fe034141aa"
+    "bytes": 62898,
+    "sha256": "a70e8a5fa183111cc57f7c8a539d02f2991e74e215b8db84137fcba5165afef4"
   },
   {
     "id": "eres-mi-esperanza",
@@ -663,8 +667,8 @@
     "tema": "Gracia",
     "archivo": "me-hirio-el-pecado.pdf",
     "paginas": 4,
-    "bytes": 118222,
-    "sha256": "5d40066fbaffa3dd9ce5e6d43a1dc2c2e92eba278cf36dd849117aa584781cad"
+    "bytes": 125912,
+    "sha256": "91557048b8d2297fb0be452856f53e3e0d7aaa577144e0d7da00390be8ac4a6f"
   },
   {
     "id": "mi-cristo-vive",
@@ -762,9 +766,9 @@
     "titulo": "Plegaria de amor",
     "tema": "Petici\u00F3n",
     "archivo": "plegaria-de-amor.pdf",
-    "paginas": 5,
-    "bytes": 146984,
-    "sha256": "5949b90b101e6034e6bc72b96c07970e64ca3ee7b330d0b3dfc7a786deb0a4d3"
+    "paginas": 4,
+    "bytes": 97037,
+    "sha256": "22cf0c15f2a3c839dc819b1c3598c54a8457257725909736fc549ddce21afef5"
   },
   {
     "id": "por-gracia-me-toco",
@@ -1087,8 +1091,8 @@
     "tema": "Llamamiento",
     "archivo": "ven-oh-prodigo.pdf",
     "paginas": 1,
-    "bytes": 320780,
-    "sha256": "f9f63d987a5f7332c096c95b18d8144c869d6a5ab41e506e1ee430679c2cd226"
+    "bytes": 99856,
+    "sha256": "103f9deb1a5458f6377a992e086becf29e232242c83cc554bcf2305306dfb19c"
   },
   {
     "id": "vengo-a-ti",
@@ -1224,5 +1228,32 @@
     "paginas": 2,
     "bytes": 54811,
     "sha256": "fa6d8048f59de21fd12d5ce81ed512eee50981e3c2c2837f3c5ce1e6820b5e7a"
+  },
+  {
+    "id": "siglo-de-luz",
+    "titulo": "Siglo de Luz",
+    "tema": "Centenario",
+    "archivo": "siglo-de-luz.pdf",
+    "paginas": 4,
+    "bytes": 377379,
+    "sha256": "d1866f9675afb267cab3154607cbfd0b78cd1087d097097b4d7e1308043b441f"
+  },
+  {
+    "id": "la-obra-perfecta",
+    "titulo": "La obra perfecta",
+    "tema": "Elecci\u00F3n",
+    "archivo": "la-obra-perfecta.pdf",
+    "paginas": 2,
+    "bytes": 59557,
+    "sha256": "5812924aac9af7df49b6599862bc372e9021530f4f8fe74a4fabf2e89e88e20f"
+  },
+  {
+    "id": "una-vez-perdido",
+    "titulo": "Una vez perdido",
+    "tema": "Gozo",
+    "archivo": "una-vez-perdido.pdf",
+    "paginas": 1,
+    "bytes": 20312,
+    "sha256": "bbd2e8371fdd6e6aab254b84ac3db340ba759b228d2b562b5c8105869c91941a"
   }
 ]
