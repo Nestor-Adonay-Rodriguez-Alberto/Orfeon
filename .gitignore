@@ -1,0 +1,20 @@
+bin/
+obj/
+.vs/
+*.user
+
+# Claves
+local.settings.json
+
+# Partituras: son de otros autores y van en Blob Storage, no en Git
+partituras/
+partituras-nube/
+*.pdf
+.azurite/
+
+# Salida de publicar.ps1
+publicacion/
+
+# Listas de trabajo, no son codigo
+*.xlsx
+reporte-partituras.csv

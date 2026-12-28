@@ -1,0 +1,175 @@
+@page "/canto/{Id}"
+@implements IAsyncDisposable
+@inject CatalogoServicio Catalogo
+@inject AccesoServicio Acceso
+@inject EstadoLista Lista
+@inject NavigationManager Navegacion
+@inject IJSRuntime JS
+
+<PageTitle>@(_canto?.Titulo ?? "Orfeón")</PageTitle>
+
+<div class="visor">
+    <header class="visor-barra">
+        <button type="button" class="icono" aria-label="Volver a los cantos" @onclick="VolverAsync">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" /></svg>
+        </button>
+        <h1>@_canto?.Titulo</h1>
+        @if (_estado == Estado.Listo)
+        {
+            <button type="button" class="icono con-texto" @onclick="DescargarAsync">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>
+                PDF
+            </button>
+        }
+    </header>
+
+    <div class="visor-caja" tabindex="0" role="region" aria-label="Partitura" @ref="_caja"></div>
+
+    @switch (_estado)
+    {
+        case Estado.Abriendo:
+            <p class="visor-aviso" role="status">Abriendo la partitura…</p>
+            break;
+        case Estado.SinPartitura:
+            <div class="visor-aviso">
+                <h2>Falta esta partitura</h2>
+                <p>El canto está en el repertorio, pero todavía no tenemos su PDF.</p>
+            </div>
+            break;
+        case Estado.SinCodigo:
+            <div class="visor-aviso">
+                <h2>Escribe el código para ver la partitura</h2>
+                <p>Es el que comparte el coro. Solo se pide una vez en cada dispositivo.</p>
+                <FormularioCodigo OnAceptado="AbrirAsync" />
+            </div>
+            break;
+        case Estado.NoExiste:
+            <div class="visor-aviso">
+                <h2>Este canto no está en el repertorio</h2>
+                <p>Puede que el enlace esté incompleto.</p>
+            </div>
+            break;
+        case Estado.Error:
+            <div class="visor-aviso">
+                <h2>No se pudo abrir la partitura</h2>
+                <p>Puede que no esté guardada en este dispositivo. Conéctate a internet y vuelve a intentarlo.</p>
+                <button type="button" class="boton" @onclick="AbrirAsync">Reintentar</button>
+            </div>
+            break;
+        case Estado.Listo:
+            <div class="visor-controles" role="group" aria-label="Controles de la partitura">
+                <button type="button" class="icono" aria-label="Alejar" @onclick="() => AmpliarAsync(1 / PasoZoom)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg>
+                </button>
+                <button type="button" class="icono" aria-label="Acercar" @onclick="() => AmpliarAsync(PasoZoom)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12" /></svg>
+                </button>
+                @if (_paginas > 1)
+                {
+                    <button type="button" class="icono separado" aria-label="Página anterior" disabled="@(_pagina <= 1)" @onclick="() => IrAAsync(_pagina - 1)">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6" /></svg>
+                    </button>
+                    <span aria-live="polite" aria-label="Página @_pagina de @_paginas">@_pagina / @_paginas</span>
+                    <button type="button" class="icono" aria-label="Página siguiente" disabled="@(_pagina >= _paginas)" @onclick="() => IrAAsync(_pagina + 1)">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                    </button>
+                }
+            </div>
+            break;
+    }
+</div>
+
+@code {
+    private enum Estado { Abriendo, Listo, SinCodigo, SinPartitura, NoExiste, Error }
+
+    private const double PasoZoom = 1.4;
+
+    private Estado _estado = Estado.Abriendo;
+    private Canto? _canto;
+    private int _pagina = 1;
+    private int _paginas;
+    private bool _cerrado;
+    private ElementReference _caja;
+    private IJSObjectReference? _modulo;
+    private IJSObjectReference? _visor;
+    private DotNetObjectReference<VerCanto>? _yo;
+
+    // El valor viene de la dirección: /canto/dile -> Id = "dile".
+    [Parameter] public required string Id { get; set; }
+
+    // El visor necesita que el elemento _caja ya exista; por eso no se abre en OnInitializedAsync.
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender) await AbrirAsync();
+    }
+
+    private async Task AbrirAsync()
+    {
+        _estado = Estado.Abriendo;
+        StateHasChanged();
+        try
+        {
+            _canto = (await Catalogo.ObtenerAsync()).PorId(Id);
+            if (_canto?.Archivo is null)
+            {
+                _estado = _canto is null ? Estado.NoExiste : Estado.SinPartitura;
+            }
+            else
+            {
+                _yo ??= DotNetObjectReference.Create(this);
+                _modulo ??= await JS.InvokeAsync<IJSObjectReference>("import", "./js/visor.js");
+                _visor = await _modulo.InvokeAsync<IJSObjectReference>("abrir", _caja, _canto, await Acceso.ObtenerAsync(), _yo);
+                if (_cerrado) { await CerrarVisorAsync(); return; } // salieron antes de que terminara de abrir
+                _paginas = await _visor.InvokeAsync<int>("paginas");
+                _estado = Estado.Listo;
+            }
+        }
+        catch (JSException ex) when (ex.Message.Contains("codigo-incorrecto"))
+        {
+            if (_cerrado) return;
+            await Acceso.OlvidarAsync();
+            _estado = Estado.SinCodigo;
+        }
+        catch (Exception ex) when (ex is JSException or HttpRequestException or InvalidOperationException)
+        {
+            if (_cerrado) return;
+            _estado = Estado.Error;
+        }
+        StateHasChanged();
+    }
+
+    /// <summary>JavaScript llama a este método cuando cambia la página visible.</summary>
+    [JSInvokable]
+    public void CambioDePagina(int pagina)
+    {
+        _pagina = pagina;
+        StateHasChanged();
+    }
+
+    private async Task IrAAsync(int pagina) => await _visor!.InvokeVoidAsync("irA", pagina);
+    private async Task AmpliarAsync(double factor) => await _visor!.InvokeVoidAsync("ampliar", factor);
+    private async Task DescargarAsync() => await _visor!.InvokeVoidAsync("descargar", $"{_canto!.Titulo}.pdf");
+
+    private async Task VolverAsync()
+    {
+        // Si se llegó desde la lista se retrocede; con un enlace directo no hay a dónde retroceder.
+        if (Lista.UltimoCanto is not null) await JS.InvokeVoidAsync("history.back");
+        else Navegacion.NavigateTo("");
+    }
+
+    private async Task CerrarVisorAsync()
+    {
+        if (_visor is null) return;
+        await _visor.InvokeVoidAsync("cerrar");
+        await _visor.DisposeAsync();
+        _visor = null;
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        _cerrado = true;
+        await CerrarVisorAsync();
+        if (_modulo is not null) await _modulo.DisposeAsync();
+        _yo?.Dispose();
+    }
+}

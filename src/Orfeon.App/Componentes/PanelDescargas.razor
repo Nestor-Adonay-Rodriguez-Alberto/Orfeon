@@ -1,0 +1,85 @@
+@implements IDisposable
+@inject DescargasServicio Descargas
+
+@switch (Descargas.Estado)
+{
+    case EstadoDescarga.Descargando:
+        <section class="descargas" aria-label="Descarga del repertorio">
+            <h2>Guardando @Descargas.Guardadas de @Descargas.Total</h2>
+            <progress max="@Descargas.Total" value="@Descargas.Guardadas" aria-label="Partituras guardadas"></progress>
+            <p>Deja la app abierta hasta que termine.</p>
+            <button type="button" class="boton suave" @onclick="Descargas.PausarAsync">Pausar</button>
+        </section>
+        break;
+
+    case EstadoDescarga.Completa:
+        <p class="guardadas">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+            Las @Descargas.Total partituras están en este dispositivo
+        </p>
+        break;
+
+    case EstadoDescarga.SinCodigo:
+        <section class="descargas" aria-label="Entrada al repertorio">
+            <h2>Escribe el código para entrar</h2>
+            <p>Es el que comparte el coro. Solo se pide una vez en cada dispositivo.</p>
+            <FormularioCodigo OnAceptado="Descargas.ComprobarAsync" />
+        </section>
+        break;
+
+    case EstadoDescarga.NoDisponible:
+        <section class="descargas" aria-label="Descarga del repertorio">
+            <h2>Aquí no se pueden guardar partituras</h2>
+            <p>El navegador no lo permite. Si estás en una ventana privada, abre Orfeón en una normal. Con internet puedes ver todos los cantos.</p>
+        </section>
+        break;
+
+    case EstadoDescarga.Pendiente or EstadoDescarga.Pausada or EstadoDescarga.Incompleta or EstadoDescarga.SinEspacio:
+        <section class="descargas" aria-label="Descarga del repertorio">
+            <h2>@Titulo</h2>
+            <p>@Explicacion</p>
+            <button type="button" class="boton" @onclick="Descargas.DescargarAsync">@Accion</button>
+        </section>
+        break;
+}
+
+@code {
+    private int Faltan => Descargas.Total - Descargas.Guardadas;
+    private string Peso => Tamano.Legible(Descargas.BytesPendientes);
+    private string CuantasFaltan => Faltan == 1 ? "Falta 1 partitura" : $"Faltan {Faltan} partituras";
+
+    private string Titulo => Descargas.Estado switch
+    {
+        EstadoDescarga.Pausada => "Descarga en pausa",
+        EstadoDescarga.Incompleta => "La descarga no terminó",
+        EstadoDescarga.SinEspacio => "No hay espacio suficiente",
+        _ when Descargas.Guardadas > 0 => CuantasFaltan,
+        _ => "Canta sin internet",
+    };
+
+    private string Explicacion => Descargas.Estado switch
+    {
+        EstadoDescarga.Incompleta => $"{CuantasFaltan}. Revisa tu conexión; lo ya guardado no se vuelve a descargar.",
+        EstadoDescarga.SinEspacio => $"Libera al menos {Peso} en el dispositivo y vuelve a intentarlo.",
+        EstadoDescarga.Pausada => $"{CuantasFaltan} ({Peso}).",
+        _ when Descargas.Guardadas > 0 => $"Descarga {Peso} para tener todo el repertorio sin internet.",
+        _ => $"Guarda las {Descargas.Total} partituras en este dispositivo. Son {Peso}.",
+    };
+
+    private string Accion => Descargas.Estado switch
+    {
+        EstadoDescarga.Pausada => "Continuar",
+        EstadoDescarga.Incompleta or EstadoDescarga.SinEspacio => "Reintentar",
+        _ when Descargas.Guardadas > 0 => "Descargar las que faltan",
+        _ => "Descargar todo",
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        Descargas.Cambio += StateHasChanged;
+        await Descargas.ComprobarAsync();
+    }
+
+    // Quien se suscribe a un evento debe darse de baja; si no, el componente nunca se libera.
+    public void Dispose() => Descargas.Cambio -= StateHasChanged;
+}

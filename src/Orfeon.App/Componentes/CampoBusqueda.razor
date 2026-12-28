@@ -1,0 +1,28 @@
+<div class="campo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+    <input @ref="_entrada" type="text" role="searchbox" value="@Valor" @oninput="AlEscribir"
+           placeholder="Buscar un canto" aria-label="Buscar un canto"
+           autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+    @if (Valor.Length > 0)
+    {
+        <button type="button" aria-label="Borrar la búsqueda" @onclick="BorrarAsync">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" /></svg>
+        </button>
+    }
+</div>
+
+@code {
+    private ElementReference _entrada;
+
+    // El par Valor + ValorChanged es lo que permite escribir bind-Valor en la pantalla.
+    [Parameter] public string Valor { get; set; } = "";
+    [Parameter] public EventCallback<string> ValorChanged { get; set; }
+
+    private Task AlEscribir(ChangeEventArgs e) => ValorChanged.InvokeAsync(e.Value?.ToString() ?? "");
+
+    private async Task BorrarAsync()
+    {
+        await ValorChanged.InvokeAsync("");
+        await _entrada.FocusAsync();
+    }
+}

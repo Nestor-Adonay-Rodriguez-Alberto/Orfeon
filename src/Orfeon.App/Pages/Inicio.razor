@@ -1,0 +1,134 @@
+@page "/"
+@inject CatalogoServicio Catalogo
+@inject EstadoLista Lista
+@inject IJSRuntime JS
+
+<PageTitle>Orfeón</PageTitle>
+
+<header class="portada">
+    <h1>Orfeón</h1>
+    <Pentagrama Texto="@_consulta" />
+</header>
+
+<div class="barra">
+    <CampoBusqueda @bind-Valor="_consulta" @bind-Valor:after="AlBuscarAsync" />
+</div>
+
+<main>
+    @if (_error)
+    {
+        <div class="aviso">
+            <h2>No se pudo cargar el repertorio</h2>
+            <p>Revisa tu conexión y vuelve a intentarlo.</p>
+            <button class="boton" @onclick="CargarAsync">Reintentar</button>
+        </div>
+    }
+    else if (_buscador is null)
+    {
+        <p class="aviso" role="status">Abriendo el repertorio…</p>
+    }
+    else if (_resultados.Count == 0)
+    {
+        <div class="aviso">
+            <h2>Ningún canto coincide con “@_consulta.Trim()”</h2>
+            <p>Prueba con una sola palabra del título.</p>
+            <button class="boton" @onclick="Limpiar">Ver todos los cantos</button>
+        </div>
+    }
+    else if (Buscando)
+    {
+        <p class="cuenta" role="status">@Contar(_resultados.Count)</p>
+        <ul class="lista">
+            @foreach (var canto in _resultados)
+            {
+                <FilaCanto @key="canto.Id" Canto="canto" Consulta="@_consulta" />
+            }
+        </ul>
+    }
+    else
+    {
+        <div class="con-indice">
+            <div>
+                <PanelDescargas />
+                <p class="cuenta">@Contar(_resultados.Count)</p>
+                @foreach (var grupo in _porLetra)
+                {
+                    <section class="grupo" id="letra-@grupo.Key" aria-label="Cantos con @grupo.Key" @key="grupo.Key">
+                        <h2 class="letra">@grupo.Key</h2>
+                        <ul class="lista">
+                            @foreach (var canto in grupo)
+                            {
+                                <FilaCanto @key="canto.Id" Canto="canto" />
+                            }
+                        </ul>
+                    </section>
+                }
+            </div>
+            <IndiceLetras Letras="_letras" />
+        </div>
+    }
+</main>
+
+@code {
+    private Buscador? _buscador;
+    private IReadOnlyList<Canto> _resultados = [];
+    private ILookup<char, Canto> _porLetra = Array.Empty<Canto>().ToLookup(_ => ' ');
+    private char[] _letras = [];
+    private bool _volverAlCanto;
+    private bool _error;
+
+    // La búsqueda vive en un servicio: esta pantalla se destruye al abrir una partitura.
+    private string _consulta
+    {
+        get => Lista.Consulta;
+        set => Lista.Consulta = value;
+    }
+
+    private bool Buscando => Texto.Normalizar(_consulta).Length > 0;
+
+    // Blazor llama a este método cuando la pantalla aparece por primera vez.
+    protected override Task OnInitializedAsync() => CargarAsync();
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!_volverAlCanto) return;
+        _volverAlCanto = false;
+        var canto = Lista.UltimoCanto;
+        Lista.UltimoCanto = null;
+        await JS.InvokeVoidAsync("orfeon.mostrar", $"canto-{canto}");
+    }
+
+    private async Task CargarAsync()
+    {
+        _error = false;
+        try
+        {
+            _buscador = await Catalogo.ObtenerAsync();
+            Filtrar();
+            _volverAlCanto = Lista.UltimoCanto is not null;
+            _porLetra = _buscador.Buscar(null).ToLookup(c => char.ToUpperInvariant(Texto.Normalizar(c.Titulo)[0]));
+            _letras = [.. _porLetra.Select(g => g.Key)];
+        }
+        catch (Exception ex) when (ex is HttpRequestException or System.Text.Json.JsonException or InvalidOperationException)
+        {
+            _error = true;
+        }
+    }
+
+    private void Filtrar() => _resultados = _buscador?.Buscar(_consulta) ?? [];
+
+    private async Task AlBuscarAsync()
+    {
+        Filtrar();
+        // Los mejores resultados están arriba: si se busca desde el final de la lista, hay que volver.
+        await JS.InvokeVoidAsync("scrollTo", 0, 0);
+    }
+
+    private Task Limpiar()
+    {
+        _consulta = "";
+        return AlBuscarAsync();
+    }
+
+    private static string Contar(int n) => n == 1 ? "1 canto" : $"{n} cantos";
+}

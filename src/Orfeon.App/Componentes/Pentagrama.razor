@@ -1,0 +1,22 @@
+@* Cada letra que se escribe cae como una nota. Es decorativo, por eso se oculta al lector de pantalla. *@
+<div class="pentagrama @(Notas.Length == 0 ? "en-reposo" : "")" aria-hidden="true">
+    @foreach (var (letra, i) in (Notas.Length == 0 ? "orfeon" : Notas).Select((l, i) => (l, i)))
+    {
+        <svg class="nota" @key="(i, letra)" viewBox="0 0 24 50" style="--i:@i;--altura:@Altura(letra)">
+            <ellipse cx="12" cy="25" rx="7" ry="5" transform="rotate(-22 12 25)" />
+            <path d="@(Altura(letra) >= 4 ? "M5.6 27v21" : "M18.4 23V2")" />
+        </svg>
+    }
+</div>
+
+@code {
+    private const int Maximo = 12;
+
+    [Parameter] public string Texto { get; set; } = "";
+
+    // Solo las últimas letras, para que nunca se salgan del pentagrama.
+    private string Notas => string.Concat(Orfeon.Core.Texto.Normalizar(Texto).Where(c => c != ' ').TakeLast(Maximo));
+
+    // Nueve posiciones: las 5 líneas y los 4 espacios.
+    private static int Altura(char letra) => letra % 9;
+}

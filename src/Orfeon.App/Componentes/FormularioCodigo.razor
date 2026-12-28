@@ -1,0 +1,36 @@
+@inject AccesoServicio Acceso
+
+<form class="codigo" @onsubmit="EnviarAsync">
+    <label for="codigo-coro">Código del coro</label>
+    <div class="codigo-fila">
+        <input id="codigo-coro" type="text" @bind="_codigo" @bind:event="oninput" required
+               autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"
+               aria-invalid="@(_mensaje is not null ? "true" : null)" aria-describedby="codigo-mensaje" />
+        <button class="boton" disabled="@_probando">@(_probando ? "Probando…" : "Entrar")</button>
+    </div>
+    <p id="codigo-mensaje" class="codigo-error" role="alert">@_mensaje</p>
+</form>
+
+@code {
+    private string _codigo = "";
+    private string? _mensaje;
+    private bool _probando;
+
+    [Parameter, EditorRequired] public EventCallback OnAceptado { get; set; }
+
+    private async Task EnviarAsync()
+    {
+        if (_probando || string.IsNullOrWhiteSpace(_codigo)) return;
+        _probando = true;
+        _mensaje = null;
+        var resultado = await Acceso.ProbarAsync(_codigo);
+        _probando = false;
+        _mensaje = resultado switch
+        {
+            ResultadoCodigo.Incorrecto => "Ese código no es correcto. Revisa mayúsculas y minúsculas.",
+            ResultadoCodigo.SinConexion => "No se pudo comprobar. Revisa tu conexión y vuelve a intentarlo.",
+            _ => null,
+        };
+        if (resultado == ResultadoCodigo.Correcto) await OnAceptado.InvokeAsync();
+    }
+}

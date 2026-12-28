@@ -1,0 +1,45 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<nav class="indice" hidden="@(!_disponible)" aria-label="Ir a una letra" @ref="_indice">
+    @foreach (var letra in Letras)
+    {
+        <button type="button" data-letra="@letra" aria-label="Ir a la @letra">@letra</button>
+    }
+</nav>
+
+@code {
+    private ElementReference _indice;
+    private bool _disponible = true;
+    private IJSObjectReference? _modulo;
+    private IJSObjectReference? _control;
+
+    [Parameter, EditorRequired] public required IReadOnlyList<char> Letras { get; set; }
+
+    // Deslizar el dedo exige seguirlo muy de cerca, y eso se hace mejor en JavaScript.
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try
+        {
+            _modulo = await JS.InvokeAsync<IJSObjectReference>("import", "./js/indice.js");
+            _control = await _modulo.InvokeAsync<IJSObjectReference>("activar", _indice);
+        }
+        catch (JSException)
+        {
+            // El índice es una ayuda. Si falla se oculta, pero la lista y el buscador siguen funcionando.
+            _disponible = false;
+            StateHasChanged();
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_control is not null)
+        {
+            await _control.InvokeVoidAsync("quitar");
+            await _control.DisposeAsync();
+        }
+        if (_modulo is not null) await _modulo.DisposeAsync();
+    }
+}

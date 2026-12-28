@@ -1,0 +1,25 @@
+{
+  "name": "Orfeón",
+  "short_name": "Orfeón",
+  "id": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#6b1a3a",
+  "theme_color": "#6b1a3a",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    }
+  ],
+  "lang": "es",
+  "description": "Las partituras del coro, siempre a la mano."
+}

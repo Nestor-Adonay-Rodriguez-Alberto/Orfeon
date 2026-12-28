@@ -1,0 +1,45 @@
+@inject EstadoLista Lista
+
+<li id="canto-@Canto.Id">
+    @if (Canto.Archivo is null)
+    {
+        <div class="canto sin-partitura">@Contenido</div>
+    }
+    else
+    {
+        <a class="canto" href="canto/@Canto.Id" @onclick="() => Lista.UltimoCanto = Canto.Id">@Contenido</a>
+    }
+</li>
+
+@code {
+    [Parameter, EditorRequired] public required Canto Canto { get; set; }
+    [Parameter] public string? Consulta { get; set; }
+
+    private string Paginas => Canto.Archivo is null ? "Falta la partitura"
+        : Canto.Paginas == 1 ? "1 página"
+        : $"{Canto.Paginas} páginas";
+
+    private RenderFragment Contenido =>
+        @<text>
+            <span class="titulo">
+                @foreach (var f in Resaltador.Partir(Canto.Titulo, Consulta))
+                {
+                    if (f.Resaltado)
+                    {
+                        <mark>@f.Texto</mark>
+                    }
+                    else
+                    {
+                        @f.Texto
+                    }
+                }
+            </span>
+            <span class="detalle">
+                @if (Canto.Tema is not null)
+                {
+                    <span>@Canto.Tema</span>
+                }
+                <span>@Paginas</span>
+            </span>
+        </text>;
+}

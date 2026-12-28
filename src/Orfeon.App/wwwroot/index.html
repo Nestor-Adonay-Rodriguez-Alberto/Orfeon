@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Orfeón</title>
+    <meta name="description" content="Las partituras del coro, siempre a la mano." />
+    <meta name="theme-color" content="#6b1a3a" />
+    <meta name="apple-mobile-web-app-title" content="Orfeón" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <base href="/" />
+    <link rel="preload" id="webassembly" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link href="manifest.webmanifest" rel="manifest" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <link rel="icon" href="icon-192.png" />
+    <script type="importmap"></script>
+</head>
+
+<body>
+    <div id="app">
+        <div class="arranque"><strong>Orfeón</strong><div></div></div>
+    </div>
+
+    <div id="version-nueva" role="status" hidden>
+        Hay una versión nueva de Orfeón. <button type="button">Actualizar</button>
+    </div>
+
+    <div id="blazor-error-ui">
+        Algo salió mal. <a href="." class="reload">Volver a cargar</a>
+    </div>
+    <script>
+        // Al volver a la lista, muestra el canto que se había abierto.
+        window.orfeon = {
+            mostrar: (id) => {
+                // Blazor enfoca el título al cambiar de pantalla, y eso sube la página. Se espera a que termine.
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                    const fila = document.getElementById(id);
+                    fila?.scrollIntoView({ block: 'center' });
+                    fila?.querySelector('a')?.focus({ preventScroll: true });
+                }));
+            },
+        };
+    </script>
+    <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+    <script type="module" src="js/version.js"></script>
+</body>
+
+</html>

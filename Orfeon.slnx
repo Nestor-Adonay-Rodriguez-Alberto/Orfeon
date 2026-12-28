@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Orfeon.Api/Orfeon.Api.csproj" />
+    <Project Path="src/Orfeon.App/Orfeon.App.csproj" />
+    <Project Path="src/Orfeon.Core/Orfeon.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Orfeon.Tests/Orfeon.Tests.csproj" />
+  </Folder>
+</Solution>
