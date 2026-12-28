@@ -39,8 +39,11 @@
   {
     "id": "al-cordero-inmolado",
     "titulo": "Al Cordero inmolado",
-    "paginas": 0,
-    "bytes": 0
+    "tema": "Santa Cena",
+    "archivo": "al-cordero-inmolado.pdf",
+    "paginas": 1,
+    "bytes": 63117,
+    "sha256": "2bef926ea2d383e6979d09af83bbdfef7d79b971a5c7d2bda1efdb79272539f2"
   },
   {
     "id": "al-sonar-de-la-trompeta",
@@ -72,8 +75,11 @@
   {
     "id": "amor-sin-condicion",
     "titulo": "Amor sin condici\u00F3n",
-    "paginas": 0,
-    "bytes": 0
+    "tema": "Amor",
+    "archivo": "amor-sin-condicion.pdf",
+    "paginas": 2,
+    "bytes": 60330,
+    "sha256": "ea5ee479fad3fd9e32008acf49f4879099c0e6241b31bd567e09864a8e31eaaf"
   },
   {
     "id": "ante-tu-altar",
@@ -407,8 +413,11 @@
   {
     "id": "eran-cien-ovejas",
     "titulo": "Eran cien ovejas",
-    "paginas": 0,
-    "bytes": 0
+    "tema": "Bautismo",
+    "archivo": "eran-cien-ovejas.pdf",
+    "paginas": 2,
+    "bytes": 160671,
+    "sha256": "745c8d7fc105fb03b42a333c0f0840bd6f15381359570c2b38b0a1fe034141aa"
   },
   {
     "id": "eres-mi-esperanza",
@@ -485,8 +494,11 @@
   {
     "id": "hasta-la-eternidad",
     "titulo": "Hasta la eternidad",
-    "paginas": 0,
-    "bytes": 0
+    "tema": "Elecci\u00F3n",
+    "archivo": "hasta-la-eternidad.pdf",
+    "paginas": 8,
+    "bytes": 298782,
+    "sha256": "ac65b4bd918a4e10d9a94382e5d4c8cab154a2e0d95e11c7728190a3596c50ba"
   },
   {
     "id": "holocausto-de-amor",
@@ -509,14 +521,20 @@
   {
     "id": "hoy-vive-y-reina",
     "titulo": "Hoy vive y reina",
-    "paginas": 0,
-    "bytes": 0
+    "tema": "Pasi\u00F3n",
+    "archivo": "hoy-vive-y-reina.pdf",
+    "paginas": 2,
+    "bytes": 76492,
+    "sha256": "fa6382824dd99cefb2966d0cfbe60cf826014c44dfc42e2007788a8468429091"
   },
   {
     "id": "imposible-mentirle-al-corazon",
     "titulo": "Imposible mentirle al coraz\u00F3n",
-    "paginas": 0,
-    "bytes": 0
+    "tema": "Elecci\u00F3n",
+    "archivo": "imposible-mentirle-al-corazon.pdf",
+    "paginas": 5,
+    "bytes": 195207,
+    "sha256": "3395b47be1cb5db28f5bf7bb9bc7fb7dcb08c2f879ea629b728a20d7d57341c7"
   },
   {
     "id": "jehova-el-senor-es-rey",
@@ -594,8 +612,11 @@
   {
     "id": "la-santa-cena-del-senor",
     "titulo": "La Santa Cena del Se\u00F1or",
-    "paginas": 0,
-    "bytes": 0
+    "tema": "Santa Cena",
+    "archivo": "la-santa-cena-del-senor.pdf",
+    "paginas": 3,
+    "bytes": 1074763,
+    "sha256": "edf42e27206b4ba268c8c6d8ccee6d4076e21d31d73963f03ef26bfa76ed2ba1"
   },
   {
     "id": "las-bodas-del-cordero",
@@ -636,20 +657,29 @@
   {
     "id": "me-hirio-el-pecado",
     "titulo": "Me hiri\u00F3 el pecado",
-    "paginas": 0,
-    "bytes": 0
+    "tema": "Gracia",
+    "archivo": "me-hirio-el-pecado.pdf",
+    "paginas": 4,
+    "bytes": 118222,
+    "sha256": "5d40066fbaffa3dd9ce5e6d43a1dc2c2e92eba278cf36dd849117aa584781cad"
   },
   {
     "id": "mi-cristo-vive",
     "titulo": "Mi Cristo vive",
-    "paginas": 0,
-    "bytes": 0
+    "tema": "Pasi\u00F3n",
+    "archivo": "mi-cristo-vive.pdf",
+    "paginas": 6,
+    "bytes": 279714,
+    "sha256": "900b6df7113d619fc610eac60e7ea90364076ef8ce07b712e10dbafb08fc87a8"
   },
   {
     "id": "mi-eterno-rey",
     "titulo": "Mi eterno Rey",
-    "paginas": 0,
-    "bytes": 0
+    "tema": "Alabanza",
+    "archivo": "mi-eterno-rey.pdf",
+    "paginas": 1,
+    "bytes": 171155,
+    "sha256": "1d19ae37bff94721fcdbb4bc78b23ae4bdb2a95220c06acd8b2a07b0c670b7bb"
   },
   {
     "id": "mi-gratitud",
@@ -727,8 +757,11 @@
   {
     "id": "plegaria-de-amor",
     "titulo": "Plegaria de amor",
-    "paginas": 0,
-    "bytes": 0
+    "tema": "Petici\u00F3n",
+    "archivo": "plegaria-de-amor.pdf",
+    "paginas": 5,
+    "bytes": 146984,
+    "sha256": "5949b90b101e6034e6bc72b96c07970e64ca3ee7b330d0b3dfc7a786deb0a4d3"
   },
   {
     "id": "por-gracia-me-toco",
@@ -778,8 +811,11 @@
   {
     "id": "quien-podra-amar",
     "titulo": "Qui\u00E9n podr\u00E1 amar",
-    "paginas": 0,
-    "bytes": 0
+    "tema": "Santa Cena",
+    "archivo": "quien-podra-amar.pdf",
+    "paginas": 5,
+    "bytes": 1109949,
+    "sha256": "fb19a5c2a284463c2de1c47f61b6291bbaec3c2425b402785b5f1345ffc4c3c0"
   },
   {
     "id": "quiere-ser-salvo",
@@ -849,8 +885,11 @@
   {
     "id": "siempre-a-su-lado",
     "titulo": "Siempre a su lado",
-    "paginas": 0,
-    "bytes": 0
+    "tema": "Elecci\u00F3n",
+    "archivo": "siempre-a-su-lado.pdf",
+    "paginas": 4,
+    "bytes": 118973,
+    "sha256": "b9d026622d538e2f525dec01370de6633bb0a060bb7c4c54ee6cceef1325a758"
   },
   {
     "id": "siempre-cantando",
@@ -901,8 +940,11 @@
   {
     "id": "sublime-amor",
     "titulo": "Sublime amor",
-    "paginas": 0,
-    "bytes": 0
+    "tema": "Pasi\u00F3n",
+    "archivo": "sublime-amor.pdf",
+    "paginas": 2,
+    "bytes": 91676,
+    "sha256": "001627083906781d1d6cf529040c2c5a403d48054dd015c66e1d8959dd98d55d"
   },
   {
     "id": "suenen-dulces-himnos",
@@ -1066,8 +1108,11 @@
   {
     "id": "yo-te-seguire",
     "titulo": "Yo te seguir\u00E9",
-    "paginas": 0,
-    "bytes": 0
+    "tema": "Confianza",
+    "archivo": "yo-te-seguire.pdf",
+    "paginas": 3,
+    "bytes": 184833,
+    "sha256": "bb4a37e3d53fe1d7a2c5d8e35c24ad531f60fe6df4a23f924283979ab7a71dec"
   },
   {
     "id": "aleluya-de-haendel",
