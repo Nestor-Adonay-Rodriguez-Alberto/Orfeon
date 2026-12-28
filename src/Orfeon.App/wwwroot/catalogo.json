@@ -317,8 +317,11 @@
   {
     "id": "el-hogar-del-padre",
     "titulo": "El hogar del padre",
-    "paginas": 0,
-    "bytes": 0
+    "tema": "Llamamiento",
+    "archivo": "el-hogar-del-padre.pdf",
+    "paginas": 1,
+    "bytes": 52502,
+    "sha256": "c89958f36575518ac2ac9604efbb722a27dd7f044745c092c28bf5ac29a8bceb"
   },
   {
     "id": "el-lema-de-la-iglesia",
