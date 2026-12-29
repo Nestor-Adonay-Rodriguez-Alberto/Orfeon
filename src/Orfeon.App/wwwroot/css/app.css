@@ -67,6 +67,7 @@ a.canto:focus-visible { outline-offset: -3px; }
 a.canto:active { background: var(--linea); }
 .titulo { display: block; font: 700 20px/1.25 var(--titulos); text-wrap: pretty; }
 .detalle { display: flex; flex-wrap: wrap; gap: 0 14px; color: var(--suave); font-size: 16px; margin-top: 2px; }
+.ver-mas { margin: 20px 0; }
 .sin-partitura .titulo { color: var(--suave); }
 mark { background: var(--marca); color: inherit; border-radius: 3px; }
 @media (hover: hover) { a.canto:hover .titulo { color: var(--acento); } }

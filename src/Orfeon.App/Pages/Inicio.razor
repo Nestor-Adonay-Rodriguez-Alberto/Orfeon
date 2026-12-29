@@ -39,11 +39,15 @@
     {
         <p class="cuenta" role="status">@Contar(_resultados.Count)</p>
         <ul class="lista">
-            @foreach (var canto in _resultados)
+            @foreach (var canto in _resultados.Take(_visibles))
             {
                 <FilaCanto @key="canto.Id" Canto="canto" Consulta="@_consulta" />
             }
         </ul>
+        @if (_resultados.Count > _visibles)
+        {
+            <button type="button" class="boton suave ver-mas" @onclick="() => _visibles = int.MaxValue">Ver los @(_resultados.Count - _visibles) restantes</button>
+        }
     }
     else
     {
@@ -74,6 +78,11 @@
     private IReadOnlyList<Canto> _resultados = [];
     private ILookup<char, Canto> _porLetra = Array.Empty<Canto>().ToLookup(_ => ' ');
     private char[] _letras = [];
+
+    // Una sola letra puede coincidir con cientos de cantos: dibujarlos todos en cada tecla haría lento el buscador.
+    private const int PrimerosResultados = 60;
+    private int _visibles = PrimerosResultados;
+
     private bool _volverAlCanto;
     private bool _error;
 
@@ -106,6 +115,8 @@
             _buscador = await Catalogo.ObtenerAsync();
             Filtrar();
             _volverAlCanto = Lista.UltimoCanto is not null;
+            // Al volver de un canto que estaba más abajo, su fila tiene que existir.
+            if (_volverAlCanto && !_resultados.Take(_visibles).Any(c => c.Id == Lista.UltimoCanto)) _visibles = int.MaxValue;
             _porLetra = _buscador.Buscar(null).ToLookup(c => char.ToUpperInvariant(Texto.Normalizar(c.Titulo)[0]));
             _letras = [.. _porLetra.Select(g => g.Key)];
         }
@@ -115,7 +126,11 @@
         }
     }
 
-    private void Filtrar() => _resultados = _buscador?.Buscar(_consulta) ?? [];
+    private void Filtrar()
+    {
+        _resultados = _buscador?.Buscar(_consulta) ?? [];
+        _visibles = PrimerosResultados;
+    }
 
     private async Task AlBuscarAsync()
     {

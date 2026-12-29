@@ -46,6 +46,7 @@
 @code {
     private int Faltan => Descargas.Total - Descargas.Guardadas;
     private string Peso => Tamano.Legible(Descargas.BytesPendientes);
+    private string Wifi => Descargas.BytesPendientes > 20_000_000 ? " Conviene usar wifi." : "";
     private string CuantasFaltan => Faltan == 1 ? "Falta 1 partitura" : $"Faltan {Faltan} partituras";
 
     private string Titulo => Descargas.Estado switch
@@ -62,8 +63,8 @@
         EstadoDescarga.Incompleta => $"{CuantasFaltan}. Revisa tu conexión; lo ya guardado no se vuelve a descargar.",
         EstadoDescarga.SinEspacio => $"Libera al menos {Peso} en el dispositivo y vuelve a intentarlo.",
         EstadoDescarga.Pausada => $"{CuantasFaltan} ({Peso}).",
-        _ when Descargas.Guardadas > 0 => $"Descarga {Peso} para tener todo el repertorio sin internet.",
-        _ => $"Guarda las {Descargas.Total} partituras en este dispositivo. Son {Peso}.",
+        _ when Descargas.Guardadas > 0 => $"Descarga {Peso} para tener todo el repertorio sin internet.{Wifi}",
+        _ => $"Guarda las {Descargas.Total} partituras en este dispositivo. Son {Peso}.{Wifi}",
     };
 
     private string Accion => Descargas.Estado switch
