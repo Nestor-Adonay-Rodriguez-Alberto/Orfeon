@@ -235,8 +235,8 @@
     "tema": "Petici\u00F3n",
     "archivo": "dile.pdf",
     "paginas": 2,
-    "bytes": 2955135,
-    "sha256": "3c76e7cb6feb9907a0196718ff0f6df24fa382306c52267ed80ade9bca60dc0a"
+    "bytes": 267625,
+    "sha256": "e3aafc8b365e6687ac0d0918112277f24155ba2d9b7c424b093ab569827d0334"
   },
   {
     "id": "dios-os-guarde",
@@ -623,8 +623,8 @@
     "tema": "Santa Cena",
     "archivo": "la-santa-cena-del-senor.pdf",
     "paginas": 3,
-    "bytes": 1074763,
-    "sha256": "edf42e27206b4ba268c8c6d8ccee6d4076e21d31d73963f03ef26bfa76ed2ba1"
+    "bytes": 280725,
+    "sha256": "63d670d87591042bc3a4116f3dce2861d47dd3b8ce0aa310c1a49276cf8ca236"
   },
   {
     "id": "las-bodas-del-cordero",
@@ -822,8 +822,8 @@
     "tema": "Santa Cena",
     "archivo": "quien-podra-amar.pdf",
     "paginas": 5,
-    "bytes": 1109949,
-    "sha256": "fb19a5c2a284463c2de1c47f61b6291bbaec3c2425b402785b5f1345ffc4c3c0"
+    "bytes": 299657,
+    "sha256": "6f72e245f63650cc17df8b803dbcfa70b79313ba6d8a092a58df0f5b6b94ff0e"
   },
   {
     "id": "quiere-ser-salvo",
@@ -1301,8 +1301,8 @@
     "tema": "Alabanza",
     "archivo": "a-el-la-gloria-y-la-alabanza.pdf",
     "paginas": 2,
-    "bytes": 645433,
-    "sha256": "931c3e5267e73fe7b5f99b16cc5be1200af718d4f9d242ceb96874137a6ba6fe"
+    "bytes": 306562,
+    "sha256": "b8d6431fa26e9cc035a3d49a65e0b01dac3242d3aec049c4a38c42b9616a8a20"
   },
   {
     "id": "a-el-oid-y-recibid",
@@ -1354,8 +1354,8 @@
     "tema": "Lucha",
     "archivo": "a-la-batalla-nos-llama.pdf",
     "paginas": 2,
-    "bytes": 546912,
-    "sha256": "cd71ca88e8e90a89d3b4398a5a093ec592048783a6612d4ab2bec3c5379c3441"
+    "bytes": 273232,
+    "sha256": "4e0817fec7e7622b50fcd6ba1f6fa7a0d1d3be9161f87c7904a8f985745fbc38"
   },
   {
     "id": "a-la-batalla-y-a-la-victoria",
@@ -1519,11 +1519,11 @@
   },
   {
     "id": "adelante-los-soldados-del-senor",
-    "titulo": "Adelante los soldados del Se\u00F1or",
+    "titulo": "Adelante, soldados del Se\u00F1or",
     "archivo": "adelante-los-soldados-del-senor.pdf",
-    "paginas": 4,
-    "bytes": 73058,
-    "sha256": "7034fa11df16f9c657c4514a877e758b5bbb2bbceab565dc9d807018c1f21c6a"
+    "paginas": 3,
+    "bytes": 70996,
+    "sha256": "2f2d8545eea81b27fc38f02055bdc140b59a876f9eff6783f62c39f319aee6d7"
   },
   {
     "id": "adelante-sin-temor",
@@ -1666,8 +1666,8 @@
     "tema": "Alabanza",
     "archivo": "al-excelso-dios.pdf",
     "paginas": 9,
-    "bytes": 612876,
-    "sha256": "433e6be9e0f2676e7efda82a6e31990b45ae19b3da78595c91c190b7e78d1da4"
+    "bytes": 339190,
+    "sha256": "649a40101782bc91cccea016422988d948b3ddc53bf01f1cc79365a83a95fc57"
   },
   {
     "id": "al-huerto-van",
@@ -2062,8 +2062,8 @@
     "tema": "Elecci\u00F3n",
     "archivo": "aqui-estoy.pdf",
     "paginas": 3,
-    "bytes": 562531,
-    "sha256": "01836bd8a807541950b2ace43f70fed0f9ae9cad91678c820279d49c58c14160"
+    "bytes": 288851,
+    "sha256": "1fe2250c0ef4c3a09acc09b9ab4aea26f87c97e3170c124f787e29095f87e3cd"
   },
   {
     "id": "aunque-diez-mil-ayos-tenga",
@@ -2350,8 +2350,8 @@
     "tema": "Amanecer",
     "archivo": "cada-manana-al-despertar.pdf",
     "paginas": 2,
-    "bytes": 539170,
-    "sha256": "d84c896b1b3e606f550b6dc9e8a4a8c9c18744687cb781567e09abc9a9556f96"
+    "bytes": 265485,
+    "sha256": "f3d3d7d7a1f073b9c2521d08859b6350b2b000d044aee11fbb7fce192bcf4d0f"
   },
   {
     "id": "cada-paso",
@@ -2447,8 +2447,8 @@
     "titulo": "Casa de Dios",
     "archivo": "casa-de-dios.pdf",
     "paginas": 2,
-    "bytes": 539446,
-    "sha256": "bb2b328aba3b02058ae84dee0cc52a5fb29948130a9227c052281ed27bf541bc"
+    "bytes": 265776,
+    "sha256": "39d0d901b0ba035927fa306fad5f2d86582e6d2f5571f13ff4cdfc4b980bfc0b"
   },
   {
     "id": "catorce-de-diciembre",
@@ -2787,8 +2787,8 @@
     "tema": "Gratitud",
     "archivo": "con-toda-el-alma.pdf",
     "paginas": 2,
-    "bytes": 636287,
-    "sha256": "9702fc56045a4a873ed0fb4f312ac2cbb2489558e85d1059e8da158f4011a447"
+    "bytes": 297412,
+    "sha256": "5e80ff36c7aabafa7e6a41033d64a6df49d38128342319b7729ab1d19778b57c"
   },
   {
     "id": "con-todo-amor",
@@ -2813,8 +2813,8 @@
     "titulo": "Conmigo va",
     "archivo": "conmigo-va.pdf",
     "paginas": 2,
-    "bytes": 635153,
-    "sha256": "ef598a8bb66ca485c35963d609f7c6f3e40a2dd8c6300e27ed56863f5d4c9a36"
+    "bytes": 296277,
+    "sha256": "92596ffb77fada0b62013f08d8f4ba26df9eebee3faa48ea852621ccc53ec8dc"
   },
   {
     "id": "conocerle-es-un-honor",
@@ -3251,8 +3251,8 @@
     "tema": "Gracia",
     "archivo": "divino-jesus.pdf",
     "paginas": 5,
-    "bytes": 657198,
-    "sha256": "a457e82635f4cf0f743414fc217396cfdc17ea342db91466c1b65b03bc3c5d9f"
+    "bytes": 318332,
+    "sha256": "a8ac22c14dbc9a7bd7f9dd015171e64d595d31ce3ccec8c15d94e0753af7b6d0"
   },
   {
     "id": "divino-mandamiento",
@@ -3664,8 +3664,8 @@
     "tema": "Esperanza",
     "archivo": "el-palacio-celestial.pdf",
     "paginas": 3,
-    "bytes": 651225,
-    "sha256": "5b83ee51396dff08c8ed3dd2eb3a2c02ed68ad164674b0c1baaeb3a9b97827b9"
+    "bytes": 312357,
+    "sha256": "023a9e08305e418cd8c96fcc9365aebb339236b3be52ffcc9d587e325c432388"
   },
   {
     "id": "el-pescador",
@@ -3746,8 +3746,8 @@
     "tema": "Pasi\u00F3n",
     "archivo": "el-rey-de-amor.pdf",
     "paginas": 2,
-    "bytes": 541582,
-    "sha256": "21a636d0da6bb322e85e7db961d90c18bbac99f004706e7175ea6e7c22c2d5f9"
+    "bytes": 267898,
+    "sha256": "ddc2a0f561b2f36d6204432b5e4bd20afd4daf4145b044ac8a7772da01c29d06"
   },
   {
     "id": "el-salvador-mi-jesus",
@@ -3845,8 +3845,8 @@
     "tema": "Advenimiento",
     "archivo": "el-vendra.pdf",
     "paginas": 2,
-    "bytes": 565475,
-    "sha256": "b7cf7458877de43862f69b583ae5f66c77bbd3a6b5202caf935bf967a7045123"
+    "bytes": 291796,
+    "sha256": "87f928b867847a57781e59670f218990194b377719959959486d9683ca5d8366"
   },
   {
     "id": "el-vino-a-mi-corazon",
@@ -3934,8 +3934,8 @@
     "titulo": "En el hueco de la mano de Dios",
     "archivo": "en-el-hueco-de-la-mano-de-dios.pdf",
     "paginas": 5,
-    "bytes": 576018,
-    "sha256": "f41154890b226b628cfd56a192f519ea9cd5d8416ebb73dfa3339a2009241844"
+    "bytes": 302327,
+    "sha256": "70d615622a65109c3908a82114012038662cc2abc129aa8d85c03efd4eb34434"
   },
   {
     "id": "en-el-hueco-de-su-mano",
@@ -4015,8 +4015,8 @@
     "tema": "Santa Cena",
     "archivo": "en-la-mesa-del-senor.pdf",
     "paginas": 2,
-    "bytes": 636815,
-    "sha256": "f9a58645c1226da76b16f8f7583fec402cf0f291d2fbecc1d043650d466dd901"
+    "bytes": 297940,
+    "sha256": "b209e387c02590e275f2337571770baa90796b2926d4b726da6b532d4cad2c15"
   },
   {
     "id": "en-la-tierra-hay-eleccion",
@@ -4239,8 +4239,8 @@
     "tema": "7 de Mayo",
     "archivo": "eres-tu.pdf",
     "paginas": 4,
-    "bytes": 569773,
-    "sha256": "2e46b9687002a37feda2a7dcb6546b1416e5a1776ed402ada739b86fa353e996"
+    "bytes": 296091,
+    "sha256": "873fc9d7b172ef9bd059ea32a4495e58c783bd1bde9d07723754cf11947937bc"
   },
   {
     "id": "es-apostol-el-que-dios-nos-ha-enviado",
@@ -7207,7 +7207,7 @@
   },
   {
     "id": "salmo-95-venid-celebremos-alegres",
-    "titulo": "Salmo 95 (venid celebremos alegres)",
+    "titulo": "Salmo 95 (Venid celebremos alegres)",
     "tema": "Alabanza",
     "archivo": "salmo-95-venid-celebremos-alegres.pdf",
     "paginas": 3,
@@ -7219,8 +7219,8 @@
     "titulo": "Salvador m\u00EDo",
     "archivo": "salvador-mio.pdf",
     "paginas": 1,
-    "bytes": 53361,
-    "sha256": "36f03adafdab8b2c3ede2e0bf9599ee2d9ddbf5dd989be8da9562fc0a339ba3d"
+    "bytes": 94681,
+    "sha256": "706f16a1ddeb9699c2fddaa23d546f2d97cd4044bc3a64bd52584beb238a32a2"
   },
   {
     "id": "santa-convocacion",
@@ -7606,8 +7606,8 @@
     "tema": "Gratitud",
     "archivo": "te-agradezco-senor.pdf",
     "paginas": 2,
-    "bytes": 548832,
-    "sha256": "d743c6c9e3d6e10f72f4a3a2eedc31a67cf61e2b91ec558c612aac2a5cc7f225"
+    "bytes": 275145,
+    "sha256": "f464e32c93257f551abc18fd2bfbc87571fe9d146d30b878ea5b1a7e17d34f0e"
   },
   {
     "id": "te-alabare",
@@ -7615,8 +7615,8 @@
     "tema": "Alabanza",
     "archivo": "te-alabare.pdf",
     "paginas": 2,
-    "bytes": 537630,
-    "sha256": "1a65b96f1822896a0fa30311c96268977443321307b4b4c119e301fb3e1d5a04"
+    "bytes": 263961,
+    "sha256": "00dea8e25bef5ccf6f2771d869969b15b8e746ad131df06fbe4cb0b0ae9d8fb4"
   },
   {
     "id": "te-amamos-oh-naason",
