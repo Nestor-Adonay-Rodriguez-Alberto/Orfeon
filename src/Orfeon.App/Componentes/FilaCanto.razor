@@ -15,10 +15,6 @@
     [Parameter, EditorRequired] public required Canto Canto { get; set; }
     [Parameter] public string? Consulta { get; set; }
 
-    private string Paginas => Canto.Archivo is null ? "Falta la partitura"
-        : Canto.Paginas == 1 ? "1 página"
-        : $"{Canto.Paginas} páginas";
-
     private RenderFragment Contenido =>
         @<text>
             <span class="titulo">
@@ -39,7 +35,10 @@
                 {
                     <span>@Canto.Tema</span>
                 }
-                <span>@Paginas</span>
+                @if (Canto.Archivo is null)
+                {
+                    <span>Falta la partitura</span>
+                }
             </span>
         </text>;
 }

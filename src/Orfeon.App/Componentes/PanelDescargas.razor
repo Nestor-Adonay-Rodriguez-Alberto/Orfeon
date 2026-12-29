@@ -1,6 +1,7 @@
 @implements IDisposable
 @inject DescargasServicio Descargas
 
+@* Cuando todo está descargado no se muestra nada: la lista queda limpia. *@
 @switch (Descargas.Estado)
 {
     case EstadoDescarga.Descargando:
@@ -10,13 +11,6 @@
             <p>Deja la app abierta hasta que termine.</p>
             <button type="button" class="boton suave" @onclick="Descargas.PausarAsync">Pausar</button>
         </section>
-        break;
-
-    case EstadoDescarga.Completa:
-        <p class="guardadas">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
-            Las @Descargas.Total partituras están en este dispositivo
-        </p>
         break;
 
     case EstadoDescarga.SinCodigo:
@@ -46,6 +40,7 @@
 @code {
     private int Faltan => Descargas.Total - Descargas.Guardadas;
     private string Peso => Tamano.Legible(Descargas.BytesPendientes);
+    private string Wifi => Descargas.BytesPendientes > 20_000_000 ? " Conviene usar wifi." : "";
     private string CuantasFaltan => Faltan == 1 ? "Falta 1 partitura" : $"Faltan {Faltan} partituras";
 
     private string Titulo => Descargas.Estado switch
@@ -62,8 +57,8 @@
         EstadoDescarga.Incompleta => $"{CuantasFaltan}. Revisa tu conexión; lo ya guardado no se vuelve a descargar.",
         EstadoDescarga.SinEspacio => $"Libera al menos {Peso} en el dispositivo y vuelve a intentarlo.",
         EstadoDescarga.Pausada => $"{CuantasFaltan} ({Peso}).",
-        _ when Descargas.Guardadas > 0 => $"Descarga {Peso} para tener todo el repertorio sin internet.",
-        _ => $"Guarda las {Descargas.Total} partituras en este dispositivo. Son {Peso}.",
+        _ when Descargas.Guardadas > 0 => $"Descarga {Peso} para tener todo el repertorio sin internet.{Wifi}",
+        _ => $"Guarda las {Descargas.Total} partituras en este dispositivo. Son {Peso}.{Wifi}",
     };
 
     private string Accion => Descargas.Estado switch

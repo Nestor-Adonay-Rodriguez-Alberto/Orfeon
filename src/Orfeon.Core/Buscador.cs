@@ -1,3 +1,5 @@
+using System.Text.RegularExpressions;
+
 namespace Orfeon.Core;
 
 /// <summary>Busca cantos por título, otro título o tema, sin importar tildes ni el orden de las palabras.</summary>
@@ -9,7 +11,7 @@ public sealed class Buscador
     public Buscador(IEnumerable<Canto> cantos) =>
         _entradas = cantos
             .Select(c => new Entrada(c, Texto.Normalizar(c.Titulo), Texto.Normalizar($"{c.OtroTitulo} {c.Tema}")))
-            .OrderBy(e => e.Titulo, StringComparer.Ordinal)
+            .OrderBy(e => ParaOrdenar(e.Titulo), StringComparer.Ordinal)
             .ToArray();
 
     public IReadOnlyList<Canto> Buscar(string? consulta)
@@ -26,6 +28,9 @@ public sealed class Buscador
     }
 
     public Canto? PorId(string id) => _entradas.FirstOrDefault(e => e.Canto.Id == id)?.Canto;
+
+    // "salmo 20" -> "salmo 0020": sin los ceros, el 100 quedaría antes que el 20.
+    private static string ParaOrdenar(string titulo) => Regex.Replace(titulo, @"\d+", n => n.Value.PadLeft(4, '0'));
 
     private static int Puntuar(Entrada e, string buscado, string[] palabras)
     {

@@ -1,4 +1,5 @@
-﻿# Sube a Azure las partituras nuevas o cambiadas y publica el catálogo.
+﻿# Sube a Azure las partituras nuevas o cambiadas y envía el catálogo a la rama dev.
+# La app se publica después, al pasar dev a master con un pull request.
 # Uso, después de AgregarPartitura:  ./herramientas/publicar-partituras.ps1
 # La primera vez hay que iniciar sesión con: az login
 param([string]$Grupo = 'rg-orfeon')
@@ -14,7 +15,7 @@ function Invoke-Paso([string]$nombre, [scriptblock]$accion) {
 
 Push-Location (Split-Path $PSScriptRoot -Parent)
 try {
-    if ((git branch --show-current) -ne 'master') { throw 'Cámbiate a la rama master para publicar.' }
+    if ((git branch --show-current) -ne 'dev') { throw 'Cámbiate a la rama dev.' }
 
     Invoke-Paso 'Pruebas' { dotnet test tests/Orfeon.Tests --nologo -v q }
 
@@ -32,8 +33,8 @@ try {
     if ($LASTEXITCODE -ne 0) {
         Invoke-Paso 'Guardar el catálogo' { git commit -m 'Actualizar partituras' -- $catalogo }
     }
-    Invoke-Paso 'Publicar' { git push origin master }
-    Write-Host "`nListo. En unos 2 minutos la app avisará que hay una versión nueva." -ForegroundColor Green
+    Invoke-Paso 'Enviar a dev' { git push origin dev }
+    Write-Host "`nListo. Para publicarlo, abre un pull request de dev a master." -ForegroundColor Green
 }
 finally {
     Remove-Item Env:PARTITURAS_STORAGE -ErrorAction SilentlyContinue

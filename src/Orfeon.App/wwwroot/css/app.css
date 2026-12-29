@@ -67,6 +67,7 @@ a.canto:focus-visible { outline-offset: -3px; }
 a.canto:active { background: var(--linea); }
 .titulo { display: block; font: 700 20px/1.25 var(--titulos); text-wrap: pretty; }
 .detalle { display: flex; flex-wrap: wrap; gap: 0 14px; color: var(--suave); font-size: 16px; margin-top: 2px; }
+.ver-mas { margin: 20px 0; }
 .sin-partitura .titulo { color: var(--suave); }
 mark { background: var(--marca); color: inherit; border-radius: 3px; }
 @media (hover: hover) { a.canto:hover .titulo { color: var(--acento); } }
@@ -89,9 +90,6 @@ mark { background: var(--marca); color: inherit; border-radius: 3px; }
 .codigo .boton { flex: none; margin: 0; }
 .codigo .boton:disabled { opacity: .7; }
 .codigo-error:not(:empty) { margin-top: 8px; color: light-dark(#a3182b, #ff9fa8); font-weight: 500; }
-.guardadas { display: flex; align-items: center; gap: 8px; padding-top: 16px; color: light-dark(#2b6a3a, #9ad3a6); font-weight: 500; }
-.guardadas svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.guardadas + .cuenta { padding-top: 6px; }
 
 /* Índice A-Z */
 .con-indice { display: grid; grid-template-columns: minmax(0, 1fr) 34px; column-gap: 8px; margin-right: calc(4px - var(--lado)); }

@@ -18,3 +18,6 @@ publicacion/
 # Listas de trabajo, no son codigo
 *.xlsx
 reporte-partituras.csv
+
+# PDF descargados para revisar, no se publican
+biblioteca/

@@ -64,4 +64,11 @@ public class BuscadorTests
 
     [Fact]
     public void Sin_coincidencias_devuelve_vacio() => Assert.Empty(Titulos("xyz"));
+
+    [Fact]
+    public void Los_numeros_se_ordenan_por_su_valor()
+    {
+        Canto[] salmos = [new() { Id = "a", Titulo = "Salmo 100" }, new() { Id = "b", Titulo = "Salmo 20" }, new() { Id = "c", Titulo = "Salmo 8" }];
+        Assert.Equal(["Salmo 8", "Salmo 20", "Salmo 100"], new Buscador(salmos).Buscar(null).Select(c => c.Titulo));
+    }
 }

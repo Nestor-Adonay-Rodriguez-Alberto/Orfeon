@@ -39,11 +39,15 @@
     {
         <p class="cuenta" role="status">@Contar(_resultados.Count)</p>
         <ul class="lista">
-            @foreach (var canto in _resultados)
+            @foreach (var canto in _resultados.Take(_visibles))
             {
                 <FilaCanto @key="canto.Id" Canto="canto" Consulta="@_consulta" />
             }
         </ul>
+        @if (_resultados.Count > _visibles)
+        {
+            <button type="button" class="boton suave ver-mas" @onclick="() => _visibles = int.MaxValue">Ver los @(_resultados.Count - _visibles) restantes</button>
+        }
     }
     else
     {
@@ -51,7 +55,7 @@
             <div>
                 <PanelDescargas />
                 <p class="cuenta">@Contar(_resultados.Count)</p>
-                @foreach (var grupo in _porLetra)
+                @foreach (var grupo in _listaCompleta ? _porLetra : _porLetra.Take(1))
                 {
                     <section class="grupo" id="letra-@grupo.Key" aria-label="Cantos con @grupo.Key" @key="grupo.Key">
                         <h2 class="letra">@grupo.Key</h2>
@@ -74,6 +78,12 @@
     private IReadOnlyList<Canto> _resultados = [];
     private ILookup<char, Canto> _porLetra = Array.Empty<Canto>().ToLookup(_ => ' ');
     private char[] _letras = [];
+
+    // Una sola letra puede coincidir con cientos de cantos: dibujarlos todos en cada tecla haría lento el buscador.
+    private const int PrimerosResultados = 60;
+    private int _visibles = PrimerosResultados;
+
+    private bool _listaCompleta;
     private bool _volverAlCanto;
     private bool _error;
 
@@ -91,6 +101,14 @@
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
+        if (!_listaCompleta && _buscador is not null)
+        {
+            // La primera letra ya se ve. Se le da un respiro al teléfono y se dibuja el resto.
+            await Task.Delay(1);
+            _listaCompleta = true;
+            StateHasChanged();
+            return; // esta función vuelve a ejecutarse con la lista entera
+        }
         if (!_volverAlCanto) return;
         _volverAlCanto = false;
         var canto = Lista.UltimoCanto;
@@ -106,6 +124,9 @@
             _buscador = await Catalogo.ObtenerAsync();
             Filtrar();
             _volverAlCanto = Lista.UltimoCanto is not null;
+            _listaCompleta = _volverAlCanto; // para volver a un canto, su fila ya tiene que estar
+            // Al volver de un canto que estaba más abajo, su fila tiene que existir.
+            if (_volverAlCanto && !_resultados.Take(_visibles).Any(c => c.Id == Lista.UltimoCanto)) _visibles = int.MaxValue;
             _porLetra = _buscador.Buscar(null).ToLookup(c => char.ToUpperInvariant(Texto.Normalizar(c.Titulo)[0]));
             _letras = [.. _porLetra.Select(g => g.Key)];
         }
@@ -115,7 +136,11 @@
         }
     }
 
-    private void Filtrar() => _resultados = _buscador?.Buscar(_consulta) ?? [];
+    private void Filtrar()
+    {
+        _resultados = _buscador?.Buscar(_consulta) ?? [];
+        _visibles = PrimerosResultados;
+    }
 
     private async Task AlBuscarAsync()
     {
