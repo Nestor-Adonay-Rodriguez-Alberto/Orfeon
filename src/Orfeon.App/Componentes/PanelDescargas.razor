@@ -1,6 +1,7 @@
 @implements IDisposable
 @inject DescargasServicio Descargas
 
+@* Cuando todo está descargado no se muestra nada: la lista queda limpia. *@
 @switch (Descargas.Estado)
 {
     case EstadoDescarga.Descargando:
@@ -10,13 +11,6 @@
             <p>Deja la app abierta hasta que termine.</p>
             <button type="button" class="boton suave" @onclick="Descargas.PausarAsync">Pausar</button>
         </section>
-        break;
-
-    case EstadoDescarga.Completa:
-        <p class="guardadas">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
-            Las @Descargas.Total partituras están en este dispositivo
-        </p>
         break;
 
     case EstadoDescarga.SinCodigo:
