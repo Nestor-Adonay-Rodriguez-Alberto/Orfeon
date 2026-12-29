@@ -43,7 +43,7 @@ foreach (var p in pedidas)
 
 // El catálogo se guarda al final: si un PDF está dañado, no queda a medias.
 File.WriteAllText(Catalogo, JsonSerializer.Serialize(cantos, CatalogoJson.Default.ListCanto));
-Console.WriteLine($"{agregadas} agregadas de {pedidas.Length}. Para publicar: ./herramientas/publicar-partituras.ps1");
+Console.WriteLine($"{agregadas} agregadas de {pedidas.Length}. Siguiente paso: ./herramientas/publicar-partituras.ps1");
 return 0;
 
 bool Agregar(string ruta, string titulo, string? tema, string? otroTitulo)

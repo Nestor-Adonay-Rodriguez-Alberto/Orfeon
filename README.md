@@ -52,8 +52,8 @@ Pruebas: `dotnet test tests/Orfeon.Tests`
 ## Agregar una partitura
 
 1. `dotnet run herramientas/AgregarPartitura.cs -- "ruta/del.pdf" "Título" "Tema"` revisa el PDF, evita repetidas y actualiza el catálogo.
-2. `./herramientas/publicar-partituras.ps1` sube los PDF nuevos a Blob Storage y publica el catálogo. Necesita Azure CLI con sesión iniciada (`az login`).
+2. `./herramientas/publicar-partituras.ps1` sube los PDF nuevos a Blob Storage y envía el catálogo a la rama `dev`. Necesita Azure CLI con sesión iniciada (`az login`).
 
 ## Publicación
 
-Cada push a `master` corre las pruebas, compila y publica en Azure con [GitHub Actions](.github/workflows/publicar.yml). Necesita el secreto `AZURE_STATIC_WEB_APPS_API_TOKEN` en el repositorio, y las variables `CODIGO_CORO` y `PARTITURAS_STORAGE` en la Static Web App.
+Se trabaja en `dev` y se publica al pasar a `master` con un pull request. Cada push a `master` corre las pruebas, compila y publica en Azure con [GitHub Actions](.github/workflows/publicar.yml). Necesita el secreto `AZURE_STATIC_WEB_APPS_API_TOKEN` en el repositorio, y las variables `CODIGO_CORO` y `PARTITURAS_STORAGE` en la Static Web App.
