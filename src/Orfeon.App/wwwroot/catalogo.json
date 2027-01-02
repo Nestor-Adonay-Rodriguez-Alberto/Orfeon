@@ -975,8 +975,11 @@
   {
     "id": "tiempo-aceptable",
     "titulo": "Tiempo aceptable",
-    "paginas": 0,
-    "bytes": 0
+    "otroTitulo": "En tiempo aceptable te o\u00ED pueblo m\u00EDo",
+    "archivo": "tiempo-aceptable.pdf",
+    "paginas": 2,
+    "bytes": 649049,
+    "sha256": "8fd131b80b6b2a88e39e6c00b7ec37d1c56c2c78b0a35e0832c75e8d4a24c174"
   },
   {
     "id": "tiempos-de-gracia",
